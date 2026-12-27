@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: black-mass-frontend-v2
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: API_BASE_URL        # exact https origin of the backend service
+        sync: false
+    headers:
+      - { path: /*, name: X-Content-Type-Options, value: nosniff }
+      - { path: /*, name: Referrer-Policy, value: no-referrer }
